@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ICT Revision Quiz</title>
+<meta name="claude:search" content="A revision quiz for an introductory ICT course, lectures 17 to 23: digital marketing, graphic design, 3D graphics, AR and VR, data visualisation, project management and office software. One multiple-choice question at a time with instant feedback and a short explanation, then a score and a list to review. Practice test, flashcards, exam prep.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* VOICE friendly study partner. IDEA a pocket flashcard deck. PICTURE progress bar and one big question card.
+COLOUR deep indigo with warm orange accent. TYPE Inter. LAYOUT single centred column. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2fb,#15132b);--card:light-dark(#ffffff,#211e3d);--ink:light-dark(#1d1a33,#ece9f8);--mute:light-dark(#5e5a78,#a9a4c8);--line:light-dark(#dcd8ee,#3a3660);--acc:#d9774a;--ok:light-dark(#1d7a4f,#5fd39a);--okbg:light-dark(#e3f5ec,#173a2b);--no:light-dark(#b3322b,#ff8a80);--nobg:light-dark(#fbe7e5,#3d1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+</head><body>
+<style>
+.wrap{max-width:640px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 48px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tag{display:inline-block;font-size:13px;color:var(--acc);font-weight:600;margin:0 0 8px}
+.q{font-size:20px;font-weight:600;line-height:1.35;margin:0 0 18px;text-wrap:balance}
+.o{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;min-height:48px;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--acc)}.o:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.o.ok{background:var(--okbg);border-color:var(--ok)}.o.no{background:var(--nobg);border-color:var(--no)}.o:disabled{cursor:default}
+.ex{margin:8px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+.ex b{color:var(--ok)}.ex b.w{color:var(--no)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 20px;min-height:48px;background:var(--acc);color:#fff;cursor:pointer;margin-top:14px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.big{font-size:clamp(48px,12vw,72px);font-weight:800;line-height:1;margin:6px 0}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:15px}.rev p{margin:2px 0}
+.foot{color:var(--mute);font-size:13px;margin-top:18px}
+</style>
+<main class="wrap">
+<h1>ICT revision quiz</h1>
+<p class="sub">Lectures 17–23 · 34 questions · instant feedback</p>
+<div class="bar"><i id="pb"></i></div>
+<div class="meta"><span id="pos"></span><span id="sc"></span></div>
+<div class="card" id="app" aria-live="polite"></div>
+<p class="foot">Written from the lecture slides for practice. Not the real exam questions.</p>
+</main>
+<script>{
+const Q=[
+['Digital marketing','Apple Pay and monthly subscriptions are digital twists on which of the 5 P\'s?',['Product','Price','Place','People'],1,'Price is about how you pay: frictionless payments and subscription models.'],
+['Digital marketing','A happy customer posts a review of your café for free. This is',['Paid media','Owned media','Earned media','Affiliate marketing'],2,'Earned media = others talk about you without being paid.'],
+['Digital marketing','A visitor uses a car website\'s configurator to compare colours and wheels. Which lifecycle stage?',['Attract / Awareness','Engage / Consideration','Convert / Purchase','Post-purchase'],1,'Exploring the product as part of the decision = Engage / Consideration.'],
+['Digital marketing','A visitor fills in a form so a dealer can call her back. Which stage?',['Engage','Post-purchase','Convert','Attract'],2,'A lead counts as a conversion, even with no payment yet.'],
+['Digital marketing','Which is an example of on-page SEO?',['Getting other websites to link to you','Writing a good meta description','Paying for Google Ads','Sending newsletters'],1,'On-page = changes on your own site: title tags, meta descriptions, alt text, page speed.'],
+['Digital marketing','SEM is mainly about',['Organic, unpaid traffic','Paid ads on search engines','Email campaigns','Influencer posts'],1,'SEM = Search Engine Marketing = paying for search ads (pay per click).'],
+['Digital marketing','In affiliate marketing, the affiliate is paid',['A fixed monthly salary','A commission for referrals that convert','Nothing, it is free promotion','By the customer'],1,'The merchant pays affiliates a commission for referred sales or sign-ups.'],
+['Digital marketing','Which event is matched to the right year?',['2004: iPhone','2005: YouTube launched','2007: Facebook went live','2014: dot-com bubble'],1,'2004 Facebook, 2005 YouTube, 2006 Twitter, 2007 iPhone, 2014 mobile overtakes desktop.'],
+['Graphic design','Which of these is a principle of design, not an element?',['Texture','Colour','Alignment','Line'],2,'Elements are ingredients you can see. Principles (alignment, balance, hierarchy…) are rules for arranging them.'],
+['Graphic design','Negative space is',['Dark-coloured areas','The empty space around and between elements','A mistake in the layout','The main object of the page'],1,'Negative space is the empty part, and it is as important as the objects.'],
+['Graphic design','Pattern texture, compared with image texture, is',['Random and emotional','Structured and mostly man-made','Always 3D','Only used in photos'],1,'Pattern texture is organised and repeating, and it appeals to the visual sense.'],
+['Graphic design','Which is a UI element rather than UX?',['How satisfied users feel','A toggle switch','How easy checkout is to find','A usability analysis'],1,'UI = the interactive items you tap. UX = the whole experience.'],
+['Graphic design','The term "graphic design" was coined by',['William Fetter, 1961','William Addison Dwiggins, 1922','Ivan Sutherland, 1962','Benjamin Franklin, 1750'],1,'Dwiggins, 1922. Fetter coined "computer graphics" in 1961.'],
+['Graphic design','Road signs and murals are examples of',['Publication design','Corporate design','Environmental design','Packaging design'],2,'Environmental design uses visuals in real places, not nature.'],
+['3D graphics','The correct order of 3D graphics phases is',['Rendering → modelling → animation','Modelling → layout and animation → rendering','Animation → modelling → rendering','Layout → rendering → modelling'],1,'Build the shape, place and move it, then render the final image.'],
+['3D graphics','Which statement is correct?',['CGI means only moving images','Computer animation includes still images','CGI covers both still and moving images','They mean exactly the same'],2,'CGI = still and moving. Computer animation = moving only.'],
+['3D graphics','A GPU is especially good at',['Running the operating system','Many simple calculations in parallel','Replacing the CPU completely','Storing files'],1,'Thousands of simple cores work at the same time. It cannot replace the CPU.'],
+['3D graphics','Sketchpad (1962), the first graphical user interface, was created by',['John Whitney Sr.','Ivan Sutherland','Palmer Luckey','William Fetter'],1,'Sutherland, who also made the first head-mounted display in 1968.'],
+['AR / VR','Scanning a QR code on a menu shows a 3D burger. Which type of AR?',['Markerless','Projection-based','Marker-based','Superimposition-based'],2,'A visual marker like a QR code triggers the content.'],
+['AR / VR','The slides give the IKEA furniture app as an example of',['Superimposition-based AR','Fully immersive VR','Projection-based AR','Augmented virtuality'],0,'It recognises the space and replaces part of the view with virtual furniture.'],
+['AR / VR','Fully immersive VR typically uses',['A normal desktop monitor','Large projection screens only','A head-mounted display and motion sensors','A QR code'],2,'Non-immersive = monitor, semi = big screens like flight simulators, fully = headset.'],
+['AR / VR','Real exhibits shown inside a virtual museum is',['Augmented reality','Augmented virtuality','Mixed reality','Non-immersive VR'],1,'A virtual world with real things brought into it = augmented virtuality.'],
+['Data visualisation','Colour, size and orientation that you notice instantly are called',['Attentive attributes','Pre-attentive attributes','Cognitive filters','Visual noise'],1,'Pre-attentive attributes are spotted without conscious effort.'],
+['Data visualisation','John Snow\'s famous map helped identify the source of',['A fire in London','Cholera','Plague','Air pollution'],1,'Cholera deaths clustered around one water pump.'],
+['Data visualisation','Who builds predictive models and new algorithms?',['Data analyst','Data scientist','Graphic designer','Scrum master'],1,'Analysts find trends in existing data. Scientists build new models and processes.'],
+['Project management','A client keeps adding "small" features until the project is months late. This is',['Risk transfer','Scope creep','A sprint','Outsourcing'],1,'Scope creep = the work quietly keeps growing.'],
+['Project management','Buying insurance against project damage is',['Avoiding the risk','Mitigating the risk','Transferring the risk','Retaining the risk'],2,'You pay someone else to carry the risk.'],
+['Project management','Which is one of the Agile Manifesto values?',['Following a plan over responding to change','Comprehensive documentation over working software','Customer collaboration over contract negotiation','Processes and tools over individuals'],2,'The more human and flexible side is always the one Agile values more.'],
+['Project management','The Daily Scrum is',['A 15-minute stand-up, not for solving problems','A two-hour planning session','A demo for customers','A monthly retrospective'],0,'Yesterday, today, obstacles. Problems are solved afterwards.'],
+['Project management','Who prioritises the Product Backlog?',['The Scrum Master','The team','The Product Owner','The customer\'s lawyer'],2,'The Product Owner decides what is built and in what order.'],
+['Office software','VLOOKUP searches for a value in',['The top row','The leftmost column','Any random cell','The last column'],1,'It searches the leftmost column and returns a value from that row.'],
+['Office software','The COUNT function counts',['All non-empty cells','Cells containing numbers','Cells containing text','Only cells meeting a condition'],1,'COUNT counts numeric cells. COUNTIF adds a condition.'],
+['Office software','PDF was developed by',['Microsoft in 2008','Adobe in the 1990s','Apple in the 1980s','Google in 2004'],1,'Adobe, 1990s. It became the open standard ISO 32000 in 2008.'],
+['Office software','Which is good advice for presentation slides?',['Use red or green text to highlight','Mix many fonts for variety','Keep a consistent design and avoid too much text','Add animation to everything'],2,'Be consistent, keep text short, avoid red or green text and overdone animation.']
+];
+const $=i=>document.getElementById(i),app=$('app');let i=0,score=0;const wrong=[];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+function upd(){$('pb').style.width=(i/Q.length*100)+'%';$('pos').textContent=i<Q.length?'Question '+(i+1)+' of '+Q.length:'Done';$('sc').textContent='Score: '+score;}
+function show(){upd();app.replaceChildren();if(i>=Q.length)return done();
+const [tag,q,opts,ans,ex]=Q[i];app.append(el('span','tag',tag),el('p','q',q));
+const bs=opts.map((o,k)=>{const b=el('button','o',o);b.onclick=()=>pick(k,bs);app.append(b);return b;});bs[0].focus({preventScroll:true});}
+function pick(k,bs){const [,,opts,ans,ex]=Q[i];bs.forEach(b=>b.disabled=true);bs[ans].classList.add('ok');
+if(k===ans)score++;else{bs[k].classList.add('no');wrong.push(i);}
+const d=el('p','ex');const b=el('b',k===ans?'':'w',k===ans?'Correct. ':'Not quite. ');d.append(b,document.createTextNode(ex));app.append(d);
+const n=el('button','btn',i===Q.length-1?'See my score':'Next');n.onclick=()=>{i++;show();};app.append(n);n.focus({preventScroll:true});upd();}
+function done(){app.append(el('p','tag','Your result'),el('p','big',score+' / '+Q.length),el('p','sub',Math.round(score/Q.length*100)+'%'+(wrong.length?' · review these:':' · perfect!')));
+wrong.forEach(k=>{const r=el('div','rev');r.append(el('p','',Q[k][1]));const a=el('p','');a.append(el('b','','Answer: '),document.createTextNode(Q[k][2][Q[k][3]]));r.append(a);app.append(r);});
+const a=el('button','btn','Try again');a.onclick=()=>{i=0;score=0;wrong.length=0;show();};app.append(a);}
+show();
+}</script>
+</body></html>
